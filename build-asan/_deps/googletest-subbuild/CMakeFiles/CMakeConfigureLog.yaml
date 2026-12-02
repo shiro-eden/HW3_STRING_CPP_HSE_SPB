@@ -1,0 +1,94 @@
+
+---
+events:
+  -
+    kind: "find-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:12 (find_program)"
+      - "CMakeLists.txt:16 (project)"
+    mode: "program"
+    variable: "CMAKE_UNAME"
+    description: "Path to a program."
+    settings:
+      SearchFramework: "NEVER"
+      SearchAppBundle: "NEVER"
+      CMAKE_FIND_USE_CMAKE_PATH: true
+      CMAKE_FIND_USE_CMAKE_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_SYSTEM_ENVIRONMENT_PATH: true
+      CMAKE_FIND_USE_CMAKE_SYSTEM_PATH: true
+      CMAKE_FIND_USE_INSTALL_PREFIX: true
+    names:
+      - "uname"
+    candidate_directories:
+      - "/home/shiro/.zcode/preinstalled-tools/production/bin/"
+      - "/home/shiro/.bun/bin/"
+      - "/home/shiro/.local/bin/"
+      - "/usr/lib/jvm/java-21-openjdk/bin/"
+      - "/usr/local/sbin/"
+      - "/usr/local/bin/"
+      - "/usr/sbin/"
+      - "/usr/bin/"
+      - "/sbin/"
+      - "/bin/"
+      - "/tmp/.mount_ZCode-ADpgn5/"
+      - "/tmp/.mount_ZCode-ADpgn5/usr/sbin/"
+      - "/home/shiro/.cargo/bin/"
+      - "/opt/rocm/bin/"
+      - "/usr/lib/jvm/default/bin/"
+      - "/usr/bin/site_perl/"
+      - "/usr/bin/vendor_perl/"
+      - "/usr/bin/core_perl/"
+      - "/home/shiro/Android/Sdk/tools/"
+      - "/home/shiro/Android/Sdk/tools/bin/"
+      - "/home/shiro/Android/Sdk/platform-tools/"
+      - "/home/shiro/Android/Sdk/emulator/"
+      - "/home/shiro/.lmstudio/bin/"
+      - "/home/shiro/.local/share/JetBrains/Toolbox/scripts/"
+      - "/tmp/.mount_ZCode-ADpgn5/resources/tools/bfs/"
+      - "/tmp/.mount_ZCode-ADpgn5/resources/tools/ripgrep/"
+      - "/tmp/.mount_ZCode-ADpgn5/resources/tools/ugrep/"
+    searched_directories:
+      - "/home/shiro/.zcode/preinstalled-tools/production/bin/uname"
+      - "/home/shiro/.bun/bin/uname"
+      - "/home/shiro/.local/bin/uname"
+      - "/usr/lib/jvm/java-21-openjdk/bin/uname"
+      - "/usr/local/sbin/uname"
+      - "/usr/local/bin/uname"
+    found: "/usr/sbin/uname"
+    search_context:
+      ENV{PATH}:
+        - "/home/shiro/.zcode/preinstalled-tools/production/bin"
+        - "/home/shiro/.bun/bin"
+        - "/home/shiro/.local/bin"
+        - "/usr/lib/jvm/java-21-openjdk/bin"
+        - "/usr/local/sbin"
+        - "/usr/local/bin"
+        - "/usr/sbin"
+        - "/usr/bin"
+        - "/sbin"
+        - "/bin"
+        - "/tmp/.mount_ZCode-ADpgn5"
+        - "/tmp/.mount_ZCode-ADpgn5/usr/sbin"
+        - "/home/shiro/.cargo/bin"
+        - "/opt/rocm/bin"
+        - "/usr/lib/jvm/default/bin"
+        - "/usr/bin/site_perl"
+        - "/usr/bin/vendor_perl"
+        - "/usr/bin/core_perl"
+        - "/home/shiro/Android/Sdk/tools"
+        - "/home/shiro/Android/Sdk/tools/bin"
+        - "/home/shiro/Android/Sdk/platform-tools"
+        - "/home/shiro/Android/Sdk/emulator"
+        - "/home/shiro/.lmstudio/bin"
+        - "/home/shiro/.local/share/JetBrains/Toolbox/scripts"
+        - "/tmp/.mount_ZCode-ADpgn5/resources/tools/bfs"
+        - "/tmp/.mount_ZCode-ADpgn5/resources/tools/ripgrep"
+        - "/tmp/.mount_ZCode-ADpgn5/resources/tools/ugrep"
+  -
+    kind: "message-v1"
+    backtrace:
+      - "/usr/share/cmake/Modules/CMakeDetermineSystem.cmake:220 (message)"
+      - "CMakeLists.txt:16 (project)"
+    message: |
+      The system is: Linux - 7.3.6-arch1-2 - x86_64
+...

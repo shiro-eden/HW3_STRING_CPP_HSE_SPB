@@ -1,0 +1,5 @@
+if(EXISTS "/home/shiro/Downloads/Telegram Desktop/string/build-asan/test_string_f8b5b324_tests.cmake")
+  include("/home/shiro/Downloads/Telegram Desktop/string/build-asan/test_string_f8b5b324_tests.cmake")
+else()
+  add_test(test_string_NOT_BUILT test_string_NOT_BUILT)
+endif()

@@ -1,0 +1,2 @@
+/usr/sbin/ar qc libstring_impl.a CMakeFiles/string_impl.dir/src/string.cpp.o
+/usr/sbin/ranlib libstring_impl.a
