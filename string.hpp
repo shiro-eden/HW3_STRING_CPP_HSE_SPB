@@ -121,16 +121,7 @@ class String {
                 return *this;
             }
             if (size + len > capacity) {
-                size_t new_capacity = std::max(capacity * 2, size + len);
-                char* temp = new char[new_capacity + 1];
-                std::copy(str, str + size, temp);
-                std::copy(other.str, other.str + len, temp + size);
-                temp[size + len] = '\0';
-                delete[] str;
-                str = temp;
-                capacity = new_capacity;
-                size += len;
-                return *this;
+                Reallocate(std::max(capacity * 2, size + len));
             }
             std::copy(other.str, other.str + len, str + size);
             size += len;
@@ -212,96 +203,96 @@ class String {
         const char* Data() const {
             return str;
         }
-
-        friend String operator+(const String& left, const String& right) {
-            String result(left.size + right.size, '\0');
-            std::copy(left.str, left.str + left.size, result.str);
-            std::copy(right.str, right.str + right.size, result.str + left.size);
-            return result;
-        }
-
-        friend String operator+(const String& left, char right) {
-            String result(left.size + 1, '\0');
-            std::copy(left.str, left.str + left.size, result.str);
-            result.str[left.size] = right;
-            return result;
-        }
-
-        friend String operator+(char left, const String& right) {
-            String result(right.size + 1, '\0');
-            result.str[0] = left;
-            std::copy(right.str, right.str + right.size, result.str + 1);
-            return result;
-        }
 };
 
-    bool operator==(const String& left, const String& right) {
-        return left.Size() == right.Size() and std::memcmp(left.Data(), right.Data(), left.Size()) == 0;
+inline String operator+(const String& left, const String& right) {
+    String result(left.Size() + right.Size(), '\0');
+    std::copy(left.Data(), left.Data() + left.Size(), result.Data());
+    std::copy(right.Data(), right.Data() + right.Size(), result.Data() + left.Size());
+    return result;
+}
+
+inline String operator+(const String& left, char right) {
+    String result(left.Size() + 1, '\0');
+    std::copy(left.Data(), left.Data() + left.Size(), result.Data());
+    result.Data()[left.Size()] = right;
+    return result;
+}
+
+inline String operator+(char left, const String& right) {
+    String result(right.Size() + 1, '\0');
+    result.Data()[0] = left;
+    std::copy(right.Data(), right.Data() + right.Size(), result.Data() + 1);
+    return result;
+}
+
+inline bool operator==(const String& left, const String& right) {
+    return left.Size() == right.Size() and std::memcmp(left.Data(), right.Data(), left.Size()) == 0;
+}
+
+inline bool operator!=(const String& left, const String& right) {
+    return not (left == right);
+}
+
+inline bool operator<(const String& left, const String& right) {
+    size_t min_len = std::min(left.Size(), right.Size());
+    int cmp = std::memcmp(left.Data(), right.Data(), min_len);
+    if (cmp != 0) {
+        return cmp < 0;
     }
+    return left.Size() < right.Size();
+}
 
-    bool operator!=(const String& left, const String& right) {
-        return not (left == right);
-    }
+inline bool operator>(const String& left, const String& right) {
+    return right < left;
+}
 
-    bool operator<(const String& left, const String& right) {
-        size_t min_len = std::min(left.Size(), right.Size());
-        int cmp = std::memcmp(left.Data(), right.Data(), min_len);
-        if (cmp != 0) {
-            return cmp < 0;
-        }
-        return left.Size() < right.Size();
-    }
+inline bool operator<=(const String& left, const String& right) {
+    return not (right < left);
+}
 
-    bool operator>(const String& left, const String& right) {
-        return right < left;
-    }
+inline bool operator>=(const String& left, const String& right) {
+    return not (left < right);
+}
 
-    bool operator<=(const String& left, const String& right) {
-        return not (right < left);
-    }
+inline std::ostream& operator<<(std::ostream& os, const String& s) {
+    os.write(s.Data(), static_cast<std::streamsize>(s.Size()));
+    return os;
+}
 
-    bool operator>=(const String& left, const String& right) {
-        return not (left < right);
-    }
+inline std::istream& operator>>(std::istream& is, String& s) {
+    s.Clear();
 
-    std::ostream& operator<<(std::ostream& os, const String& s) {
-        os.write(s.Data(), static_cast<std::streamsize>(s.Size()));
-        return os;
-    }
-
-    std::istream& operator>>(std::istream& is, String& s) {
-        s.Clear();
-
-        char c;
-        while (is.get(c)) {
-            bool is_not_space = not(c == ' ' or
+    char c;
+    while (is.get(c)) {
+        bool is_not_space = not(c == ' ' or
                                 c == '\n' or
                                 c == '\t' or
                                 c == '\r' or
                                 c == '\v' or
                                 c == '\f');
-            if (is_not_space) {
-                s.PushBack(c);
-                break;
-            }
+        if (is_not_space) {
+            s.PushBack(c);
+            break;
         }
-        if (!is) {
-            return is;
-        }
-
-        while (true) {
-            int next = is.peek();
-            char c = static_cast<char>(next);
-            bool is_space = c == ' ' or
-                            c == '\n' or
-                            c == '\t' or
-                            c == '\r' or
-                            c == '\v' or
-                            c == '\f';
-            if (next == std::char_traits<char>::eof() or is_space) {
-                break;
-            }
-            s.PushBack(static_cast<char>(is.get()));
-        }
+    }
+    if (!is) {
         return is;
+    }
+
+    while (true) {
+        int next = is.peek();
+        char c = static_cast<char>(next);
+        bool is_space = c == ' ' or
+                        c == '\n' or
+                        c == '\t' or
+                        c == '\r' or
+                        c == '\v' or
+                        c == '\f';
+        if (next == std::char_traits<char>::eof() or is_space) {
+            break;
+        }
+        s.PushBack(static_cast<char>(is.get()));
+    }
+    return is;
 }
